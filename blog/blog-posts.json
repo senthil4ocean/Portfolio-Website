@@ -1,0 +1,109 @@
+{
+  "_comment": "Newest first. To publish: add an object at the TOP of this array and drop the matching HTML file in /blog/.",
+  "blogs": [
+    {
+      "title": "Vanishing Sands: what India's <span class='laser'>eroding coastline</span> taught me",
+      "date": "August 17, 2026",
+      "category": "Coastal Research",
+      "read_time": "5 min read",
+      "excerpt": "A field survey across Visakhapatnam, Anakapalli and Kakinada — rocky headlands still holding, a road built on the berm, and over 1,300 acres lost at Uppada.",
+      "html_file": "blog/13-vanishing-sands.html"
+    },
+    {
+      "title": "Tracking of <span class='laser'>Amphan</span> Cyclone",
+      "date": "May 20, 2020",
+      "category": "Coastal Hazards",
+      "read_time": "5 min read",
+      "excerpt": "Super Cyclonic Storm Amphan crossed the West Bengal–Bangladesh coast at 155–165 kmph in the middle of the COVID-19 pandemic — complicating an already difficult disaster response.",
+      "html_file": "blog/01-amphan-cyclone.html"
+    },
+    {
+      "title": "March 28th — the <span class='laser'>science of Namaste</span>",
+      "date": "March 28, 2020",
+      "category": "Reflection",
+      "read_time": "6 min read",
+      "excerpt": "Why the traditional greeting Namaste is one of the lowest-contact greetings in the world, and the acupuncture-meridian thinking behind it.",
+      "html_file": "blog/02-namaste-march-28.html"
+    },
+    {
+      "title": "Science of a <span class='laser'>Solar Eclipse</span>",
+      "date": "December, 2019",
+      "category": "Earth Science",
+      "read_time": "8 min read",
+      "excerpt": "Decoding the four traditional eclipse precautions through the lens of radiation, atmospheric pressure, and physiology.",
+      "html_file": "blog/03-solar-eclipse-science.html"
+    },
+    {
+      "title": "Fountains of the <span class='laser'>Worlds</span>",
+      "date": "December, 2019",
+      "category": "Volcanology",
+      "read_time": "4 min read",
+      "excerpt": "The eruption of White Island, New Zealand — a submarine andesitic-dacitic stratovolcano summit 50 km offshore at the Bay of Plenty.",
+      "html_file": "blog/04-fountains-of-the-worlds.html"
+    },
+    {
+      "title": "<span class='laser'>LUNA</span> — Chandrayaan-2",
+      "date": "July, 2019",
+      "category": "Space",
+      "read_time": "9 min read",
+      "excerpt": "From Chandrayaan-1's 3,400 orbits to the sequel's ambitious soft-landing attempt at the lunar South Pole-Aitken basin.",
+      "html_file": "blog/05-luna-chandrayaan.html"
+    },
+    {
+      "title": "Forlorn Ocean <span class='laser'>— II</span>",
+      "date": "June, 2019",
+      "category": "Marine",
+      "read_time": "8 min read",
+      "excerpt": "Antarctic iceberg calving, the UN 2030 Agenda, and what Seychelles' commitment to protect 30% of its ocean means for India's 7,516 km coastline.",
+      "html_file": "blog/06-forlorn-ocean-ii.html"
+    },
+    {
+      "title": "<span class='laser'>Forlorn Ocean</span>",
+      "date": "May, 2019",
+      "category": "Marine",
+      "read_time": "7 min read",
+      "excerpt": "The third largest ocean through the lens of the International Indian Ocean Expedition (1959–65) and the new IIOE-2.",
+      "html_file": "blog/07-forlorn-ocean.html"
+    },
+    {
+      "title": "Mother Nature in <span class='laser'>human form</span>",
+      "date": "March 8, 2019",
+      "category": "Reflection",
+      "read_time": "5 min read",
+      "excerpt": "A Women's Day tribute to three nurturers — Aditi Pant, Rekha Karthikeyan, and 94-year-old Yvette.",
+      "html_file": "blog/08-mother-nature-human-form.html"
+    },
+    {
+      "title": "'<span class='laser'>Indeed</span>' is Food",
+      "date": "January, 2019",
+      "category": "Marine",
+      "read_time": "7 min read",
+      "excerpt": "30 million tonnes of fish discarded every year, the EU's new landing obligation, and how selective fishing gear can help. Guest post by Jessica Tengvall.",
+      "html_file": "blog/09-indeed-is-food.html"
+    },
+    {
+      "title": "<span class='laser'>Imprevisível</span>",
+      "date": "November, 2018",
+      "category": "Coastal Hazards",
+      "read_time": "4 min read",
+      "excerpt": "After GAJA cyclone's landfall, a live forecast of wind, wave height, visibility, and rainfall over the Tamil Nadu coast.",
+      "html_file": "blog/10-imprevisivel.html"
+    },
+    {
+      "title": "Scientific <span class='laser'>Myths</span>",
+      "date": "August, 2018",
+      "category": "Reflection",
+      "read_time": "6 min read",
+      "excerpt": "A conversation mapping Vishnu's ten avatars onto Darwin's evolutionary tree — Matsya the fish, Kurma the amphibian, Varaha the boar...",
+      "html_file": "blog/11-scientific-myths.html"
+    },
+    {
+      "title": "Connecting people to <span class='laser'>nature</span>",
+      "date": "June 5, 2018",
+      "category": "Environment",
+      "read_time": "8 min read",
+      "excerpt": "On World Environment Day, a meditation on #BeatPlasticPollution after a whale died off Malaysia from consuming 80 plastic bags.",
+      "html_file": "blog/12-connecting-insights.html"
+    }
+  ]
+}
