@@ -359,7 +359,7 @@ textarea.input-packet-node{resize:vertical;min-height:120px;}
 <p style="text-align:center;font-weight:italic;">From Pixels to Policy: Translating Earth Observation into Actionable Strategy</p>
 </section>
 <section class="page-section">
-<div id="blogContainer" class="blog-grid reveal">
+<div id="blogContainer" class="blog-grid">
 <!-- Blog cards loaded dynamically from JSON -->
 </div>
 
@@ -567,11 +567,21 @@ textarea.input-packet-node{resize:vertical;min-height:120px;}
     var start = displayedCount;
     var end = Math.min(start + BLOGS_PER_PAGE, allBlogs.length);
     
+    var added = [];
     for (var i = start; i < end; i++) {
-      var blog = allBlogs[i];
-      var card = createBlogCard(blog);
+      var card = createBlogCard(allBlogs[i]);
       container.appendChild(card);
+      added.push(card);
     }
+
+    // The page-load IntersectionObserver only watches elements that existed at
+    // load, so cards created here must be revealed explicitly or they stay at
+    // opacity 0. Next frame, so the transition still runs.
+    requestAnimationFrame(function () {
+      added.forEach(function (el, n) {
+        setTimeout(function () { el.classList.add('in'); }, n * 60);
+      });
+    });
 
     displayedCount = end;
 
