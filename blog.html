@@ -359,9 +359,9 @@ textarea.input-packet-node{resize:vertical;min-height:120px;}
 <p style="text-align:center;font-weight:italic;">From Pixels to Policy: Translating Earth Observation into Actionable Strategy</p>
 </section>
 <section class="page-section">
-<div id="blogContainer" class="blog-grid">
-<!-- Blog cards loaded dynamically from JSON -->
-</div>
+<!-- Cards render from blog/blog-posts.json via assets/js/blog-loader.js.
+     To add a post, edit that JSON only — do not hardcode cards here. -->
+<div id="blogContainer" class="blog-grid" data-blog-list data-blog-page="6" data-blog-more="loadMoreBtn"></div>
 
 <!-- LOAD MORE BUTTON -->
 <div style="text-align:center;margin:3rem 0;">
@@ -543,86 +543,8 @@ textarea.input-packet-node{resize:vertical;min-height:120px;}
   }
 })();
 
-// ═══════════════════════════════════════════════════════════════
-// DYNAMIC BLOG LOADING SYSTEM
-// ═══════════════════════════════════════════════════════════════
-(function () {
-  'use strict';
-  var BLOGS_PER_PAGE = 6;
-  var allBlogs = [];
-  var displayedCount = 0;
-
-  function loadBlogs() {
-    fetch('blog/blog-posts.json')
-      .then(function(response) { return response.json(); })
-      .then(function(data) {
-        allBlogs = data.blogs;
-        displayBlogs();
-      })
-      .catch(function(error) { console.error('Error loading blogs:', error); });
-  }
-
-  function displayBlogs() {
-    var container = document.getElementById('blogContainer');
-    var start = displayedCount;
-    var end = Math.min(start + BLOGS_PER_PAGE, allBlogs.length);
-    
-    var added = [];
-    for (var i = start; i < end; i++) {
-      var card = createBlogCard(allBlogs[i]);
-      container.appendChild(card);
-      added.push(card);
-    }
-
-    // The page-load IntersectionObserver only watches elements that existed at
-    // load, so cards created here must be revealed explicitly or they stay at
-    // opacity 0. Next frame, so the transition still runs.
-    requestAnimationFrame(function () {
-      added.forEach(function (el, n) {
-        setTimeout(function () { el.classList.add('in'); }, n * 60);
-      });
-    });
-
-    displayedCount = end;
-
-    // Show/hide Load More button
-    var loadMoreBtn = document.getElementById('loadMoreBtn');
-    if (displayedCount >= allBlogs.length) {
-      loadMoreBtn.style.display = 'none';
-    } else {
-      loadMoreBtn.style.display = 'inline-flex';
-    }
-  }
-
-  function createBlogCard(blog) {
-    var card = document.createElement('article');
-    card.className = 'blog-card reveal';
-    
-    var dateStr = blog.date;
-
-    var html = '<div class="blog-meta"><span class="date">' + dateStr + '</span><span class="category">' + blog.category + '</span><span class="readtime">' + blog.read_time + '</span></div>' +
-      '<h3>' + blog.title + '</h3>' +
-      '<p>' + blog.excerpt + '</p>' +
-      '<a href="' + blog.html_file + '" class="blog-link">Read transmission <span class="arrow">→</span></a>';
-    
-    card.innerHTML = html;
-    return card;
-  }
-
-  // Load More button click handler
-  var loadMoreBtn = document.getElementById('loadMoreBtn');
-  if (loadMoreBtn) {
-    loadMoreBtn.addEventListener('click', displayBlogs);
-  }
-
-  // Initialize on page load
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadBlogs);
-  } else {
-    loadBlogs();
-  }
-})();
 </script>
+<script src="assets/js/blog-loader.js" defer></script>
 <script src="assets/js/last-updated.js" defer></script>
 </body>
 </html>

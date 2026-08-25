@@ -796,32 +796,9 @@ textarea.input-packet-node{resize:vertical;min-height:120px;}
 
 <section class="page-section">
     <h2 class="section-title">Spatial Perspectives</h2>
-    <div class="blog-grid">
-        <article class="blog-card reveal">
-            <div class="blog-meta"><span class="date">May 20, 2020</span><span class="category">Coastal Hazards</span><span class="readtime">5 min read</span></div>
-            <h3>Tracking of <span class='laser'>Amphan</span> Cyclone</h3>
-            <p>Super Cyclonic Storm Amphan crossed the West Bengal–Bangladesh coast at 155–165 kmph in the middle of the COVID-19 pandemic — complicating an already difficult disaster response.</p>
-            <a href="blog/01-amphan-cyclone.html" class="blog-link">Read transmission <span class="arrow">→</span></a>
-        </article>
-        <article class="blog-card reveal">
-            <div class="blog-meta"><span class="date">March 28, 2020</span><span class="category">Reflection</span><span class="readtime">6 min read</span></div>
-            <h3>March 28th — the <span class='laser'>science of Namaste</span></h3>
-            <p>Why the traditional greeting Namaste is one of the lowest-contact greetings in the world, and the acupuncture-meridian thinking behind it.</p>
-            <a href="blog/02-namaste-march-28.html" class="blog-link">Read transmission <span class="arrow">→</span></a>
-        </article>
-        <article class="blog-card reveal">
-            <div class="blog-meta"><span class="date">December, 2019</span><span class="category">Earth Science</span><span class="readtime">8 min read</span></div>
-            <h3>Science of a <span class='laser'>Solar Eclipse</span></h3>
-            <p>Decoding the four traditional eclipse precautions through the lens of radiation, atmospheric pressure, and physiology.</p>
-            <a href="blog/03-solar-eclipse-science.html" class="blog-link">Read transmission <span class="arrow">→</span></a>
-        </article>
-        <article class="blog-card reveal">
-            <div class="blog-meta"><span class="date">December, 2019</span><span class="category">Volcanology</span><span class="readtime">4 min read</span></div>
-            <h3>Fountains of the <span class='laser'>Worlds</span></h3>
-            <p>The eruption of White Island, New Zealand — a submarine andesitic-dacitic stratovolcano summit 50 km offshore at the Bay of Plenty.</p>
-            <a href="blog/04-fountains-of-the-worlds.html" class="blog-link">Read transmission <span class="arrow">→</span></a>
-        </article>
-    </div>
+    <!-- Cards render from blog/blog-posts.json via assets/js/blog-loader.js.
+         To add a post, edit that JSON only — do not hardcode cards here. -->
+    <div class="blog-grid" data-blog-list data-blog-limit="4" data-blog-page="4"></div>
     <div style="margin-top:3rem;text-align:center;"><a href="blog.html" class="btn-ghost">Read the Blogs <span class="arrow">→</span></a></div>
 </section>
 
@@ -1005,6 +982,7 @@ textarea.input-packet-node{resize:vertical;min-height:120px;}
   }
 })();
 </script>
+<script src="assets/js/blog-loader.js" defer></script>
 <script src="assets/js/last-updated.js" defer></script>
 </body>
 </html>
