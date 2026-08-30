@@ -83,8 +83,9 @@
     if (!containers.length) return;
 
     var src = containers[0].getAttribute('data-blog-src') || 'blog/blog-posts.json';
+    var bustedSrc = src + (src.indexOf('?') === -1 ? '?' : '&') + 'v=' + Date.now();
 
-    fetch(src)
+    fetch(bustedSrc, { cache: 'no-store' })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status + ' fetching ' + src);
         return r.json();
