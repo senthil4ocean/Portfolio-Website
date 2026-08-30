@@ -2,6 +2,14 @@
   "_comment": "Newest first. To publish: add an object at the TOP of this array and drop the matching HTML file in /blog/.",
   "blogs": [
     {
+      "title": "Three Minutes: How a <span class='laser'>Himalayan Peak</span> Became a Flood",
+      "date": "August 30, 2026",
+      "category": "Himalayan Hazards",
+      "read_time": "9 min read",
+      "excerpt": "A mechanism-first look at the 26 August 2026 Nepal-Tibet border flood — the glacier collapse, the bedrock failure, and why a country shaped like a ramp faces an unavoidable water crisis.",
+      "html_file": "blog/14-himalayan-peak-flood.html"
+    },
+    {
       "title": "Vanishing Sands: what India's <span class='laser'>eroding coastline</span> taught me",
       "date": "August 17, 2026",
       "category": "Coastal Research",
