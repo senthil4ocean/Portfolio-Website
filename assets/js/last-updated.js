@@ -47,12 +47,33 @@
     }
   }
 
-  // 1) Serve from cache when fresh
+  // The static date already baked into the HTML at publish time. This is
+  // always a valid candidate: if every fetch below fails or returns an
+  // older date (e.g. the GitHub API is rate-limited for this visitor, or
+  // the drift feed just happens to be stale), we must never regress to an
+  // older-looking date than what's already on the page.
+  function readStaticDate() {
+    var el = document.querySelector('.site-copy');
+    if (!el) return null;
+    var m = el.textContent.match(/Last updated:\s*([^—]+)$/);
+    if (!m) return null;
+    var d = new Date(m[1].trim());
+    return isNaN(d) ? null : d;
+  }
+  var staticDate = readStaticDate();
+
+  // 1) Serve from cache when fresh, but still never regress past the
+  //    static date baked into this particular page load.
   try {
     var cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null');
     if (cached && Date.now() - cached.at < CACHE_TTL_MS && cached.date) {
-      applyDate(cached.date);
-      return;
+      var cachedDate = new Date(cached.date);
+      if (!staticDate || isNaN(cachedDate) || cachedDate >= staticDate) {
+        applyDate(cached.date);
+        return;
+      }
+      // cached value is stale relative to this page — fall through and
+      // re-fetch instead of trusting it.
     }
   } catch (e) { /* corrupt cache — ignore */ }
 
@@ -78,6 +99,7 @@
     var valid = dates.filter(function (d) {
       return d instanceof Date && !isNaN(d);
     });
+    if (staticDate) valid.push(staticDate); // never regress past what's on the page
     if (valid.length === 0) return; // keep static date
 
     var latest = valid.sort(function (a, b) { return b - a; })[0];
