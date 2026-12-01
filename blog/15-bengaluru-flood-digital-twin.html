@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bengaluru Urban Flood Digital Twin — B Senthil</title>
+<meta name="description" content="A 265 km² WarpFlow simulation puts 69% of Bengaluru's buildings under water in a single design storm — and shows why sponge-city retrofits alone can't fix it. Inside a Winter School hackathon's digital-twin prototype."/>
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   B SENTHIL — PORTFOLIO · "COMMAND DECK" THEME (multi-page)
+   ═══════════════════════════════════════════════════════════════ */
+:root[data-theme="night"]{--bg-void:#03060A;--bg-panel:#0A0F1D;--bg-panel-soft:#0E1424;--text-bright:#F8FAFC;--text-dim:#94A3B8;--text-faint:#5A6B7E;--accent-laser:#CCFF00;--accent-sensor:#00F0FF;--border-grid:rgba(255,255,255,0.06);--border-strong:rgba(255,255,255,0.12);--border-glow:rgba(204,255,0,0.15);--card-gradient:linear-gradient(180deg,rgba(10,15,29,0.7) 0%,rgba(10,15,29,0.98) 100%);--ambient-glow:radial-gradient(circle,rgba(204,255,0,0.05) 0%,transparent 70%);--shadow-card:0 10px 40px rgba(0,0,0,0.4);}
+:root[data-theme="day"]{--bg-void:#F1F5F9;--bg-panel:#FFFFFF;--bg-panel-soft:#F8FAFC;--text-bright:#0F172A;--text-dim:#475569;--text-faint:#94A3B8;--accent-laser:#0D9488;--accent-sensor:#2563EB;--border-grid:rgba(15,23,42,0.08);--border-strong:rgba(15,23,42,0.15);--border-glow:rgba(13,148,136,0.2);--card-gradient:linear-gradient(180deg,rgba(255,255,255,0.8) 0%,rgba(255,255,255,1) 100%);--ambient-glow:radial-gradient(circle,rgba(13,148,136,0.04) 0%,transparent 70%);--shadow-card:0 10px 30px rgba(15,23,42,0.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background-color:var(--bg-void);color:var(--text-bright);font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.8;min-height:100vh;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background-color 0.6s cubic-bezier(0.16,1,0.3,1),color 0.6s ease;padding-top:95px;padding-bottom:4rem;}
+::selection{background:var(--accent-laser);color:var(--bg-void);}
+h1,h2,h3,h4,h5{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-0.02em;line-height:1.2;color:var(--text-bright);}
+p{margin-bottom:1.5rem;}
+a{color:inherit;text-decoration:none;transition:color 0.3s;}
+.mono{font-family:Georgia,'Times New Roman',serif;font-size:0.75rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-dim);}
+.wrap{max-width:900px;margin:0 auto;padding:0 2.5rem;position:relative;z-index:10;}
+.spatial-grid-mask{position:fixed;inset:0;background-image:linear-gradient(var(--border-grid) 1px,transparent 1px),linear-gradient(90deg,var(--border-grid) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:1;}
+.ambient-glow-emitter{position:fixed;top:-10%;left:-10%;width:800px;height:800px;background:var(--ambient-glow);pointer-events:none;z-index:2;filter:blur(50px);}
+/* CONTROL DECK */
+.control-deck{position:fixed;top:0;left:0;right:0;height:95px;display:flex;justify-content:space-between;align-items:center;padding:0 2.5rem;z-index:100;background:linear-gradient(180deg,var(--bg-void) 10%,color-mix(in srgb,var(--bg-void) 70%,transparent) 80%,transparent 100%);backdrop-filter:blur(6px);}
+.brand-node{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;font-weight:700;letter-spacing:-0.5px;color:var(--text-bright);display:flex;align-items:center;gap:0.75rem;}
+.brand-signal-dot{width:10px;height:10px;background:var(--accent-laser);border-radius:50%;box-shadow:0 0 10px var(--accent-laser);animation:signalPulse 2.5s ease-in-out infinite;}
+@keyframes signalPulse{0%,100%{box-shadow:0 0 6px var(--accent-laser);opacity:1;}50%{box-shadow:0 0 16px var(--accent-laser);opacity:0.7;}}
+.vertical-index{display:flex;list-style:none;background:var(--bg-panel);border:1px solid var(--border-grid);padding:0.5rem 1.5rem;border-radius:40px;gap:2rem;box-shadow:0 10px 30px rgba(0,0,0,0.2);}
+.index-node a{font-family:Georgia,'Times New Roman',serif;font-size:0.72rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px;padding:0.25rem 0;position:relative;display:block;}
+.index-node a:hover{color:var(--text-bright);}
+.index-node.active-track a{color:var(--text-bright);font-weight:600;}
+.index-node.active-track a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--accent-laser);}
+.deck-right{display:flex;align-items:center;gap:1rem;}
+.theme-toggle-widget{background:var(--bg-panel);border:1px solid var(--border-grid);width:75px;height:36px;border-radius:20px;cursor:pointer;position:relative;display:flex;align-items:center;justify-content:space-between;padding:0 8px;flex-shrink:0;}
+.toggle-knob{position:absolute;top:3px;left:4px;width:28px;height:28px;background:var(--accent-laser);border-radius:50%;transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);z-index:2;}
+:root[data-theme="day"] .toggle-knob{transform:translateX(37px);}
+.toggle-icon{font-size:0.8rem;z-index:1;opacity:0.6;}
+/* SECTIONS */
+.page-section{padding:5rem 0;position:relative;z-index:10;}
+.section-marker{font-family:Georgia,'Times New Roman',serif;font-size:0.8rem;color:var(--accent-laser);display:block;margin-bottom:0.6rem;letter-spacing:1px;}
+.section-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;margin-bottom:3rem;}
+/* BLOG CONTENT */
+.blog-container{max-width:800px;margin:0 auto;padding:2rem;}
+.blog-header{margin-bottom:4rem;}
+.blog-title{font-size:clamp(2rem,4vw,3rem);line-height:1.2;margin-bottom:1.5rem;color:var(--text-bright);}
+.blog-meta{font-size:0.9rem;color:var(--text-dim);margin-bottom:3rem;}
+.blog-intro{font-size:1.1rem;line-height:1.8;margin-bottom:2rem;color:var(--text-bright);}
+.blog-content{font-size:1rem;line-height:1.9;}
+.blog-content h2{font-size:1.8rem;margin-top:2.5rem;margin-bottom:1.5rem;color:var(--text-bright);}
+.blog-content p{margin-bottom:1.5rem;text-align:justify;}
+.blog-content img{max-width:100%;height:auto;border-radius:10px;margin:2rem 0;box-shadow:var(--shadow-card);border:1px solid var(--border-grid);}
+.blog-caption{font-size:0.85rem;color:var(--text-dim);font-style:italic;margin-top:-1.5rem;margin-bottom:2rem;text-align:center;}
+.blog-content table{width:100%;border-collapse:collapse;margin:1rem 0 2rem;font-size:0.9rem;}
+.blog-content th,.blog-content td{border:1px solid var(--border-grid);padding:0.5rem 0.75rem;text-align:left;}
+.blog-content th{background:var(--bg-panel-soft);font-weight:700;}
+.blog-footer{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--border-grid);}
+.blog-tags{display:flex;flex-wrap:wrap;gap:0.8rem;margin-top:1.5rem;}
+.blog-tag{display:inline-block;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent-laser);background:transparent;padding:0.4rem 0.8rem;border:1px solid var(--accent-laser);border-radius:20px;transition:all 0.3s;}
+.blog-tag:hover{background:var(--accent-laser);color:var(--bg-void);}
+.source-note{font-size:0.85rem;color:var(--text-dim);font-style:italic;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border-grid);}
+/* MOBILE */
+@media(max-width:768px){
+  body{padding-top:60px;}
+  .control-deck{height:60px;padding:0 1.5rem;}
+  .wrap{padding:0 1.5rem;}
+  .vertical-index{display:none;}
+  .blog-content p{text-align:left;}
+  .blog-content table{font-size:0.8rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- SPATIAL GRID & AMBIENT GLOW -->
+<div class="spatial-grid-mask"></div>
+<div class="ambient-glow-emitter"></div>
+
+<!-- CONTROL DECK -->
+<nav class="control-deck">
+  <div class="brand-node">
+    <span class="brand-signal-dot"></span>
+    B Senthil
+  </div>
+  <ul class="vertical-index" id="verticalIndex">
+    <li class="index-node"><a href="../index.html">Home</a></li>
+    <li class="index-node"><a href="../portfolio/index.html">Research</a></li>
+    <li class="index-node active-track"><a href="#">Blog</a></li>
+    <li class="index-node"><a href="../contact.html">Contact</a></li>
+  </ul>
+  <div class="deck-right">
+    <div class="theme-toggle-widget" id="themeToggler" title="Toggle theme">
+      <span class="toggle-icon">☀</span>
+      <span class="toggle-icon">☾</span>
+      <div class="toggle-knob"></div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="wrap">
+  <article class="blog-container">
+    <header class="blog-header">
+      <h1 class="blog-title">Bengaluru Urban Flood Digital Twin</h1>
+      <div class="blog-meta">Winter School Hackathon Report · November 2026 · Urban Flood Risk</div>
+    </header>
+
+    <div class="blog-intro">
+      <p>Flood management has long relied on a familiar deliverable: the static hazard map, built once from a decade-old elevation model and a design storm. That holds up when a city's terrain changes slowly. Bengaluru's doesn't. Over a Winter School hackathon, our six-member team — Yatin, Anagha, Prakash, Madhav, Reedhi and I — built a prototype digital twin to ask a sharper question: under the city's own 2022 storm, how much of Bengaluru actually goes under, and can the sponge-city retrofits everyone talks about hold it back?</p>
+    </div>
+
+    <div class="blog-content">
+      <img src="../assets/img/blog/bdt-03-flood-simulation.jpg" alt="Simulated flood extent across east Bengaluru, with flooded buildings in red and yellow and the evacuation route traced in magenta"/>
+      <p class="blog-caption">WarpFlow base-run output at 9 hours into the design storm, covering Koramangala, HSR Layout, Marathahalli and the HAL Airport corridor. Blue is standing water; red and yellow mark flooded building clusters.</p>
+
+      <h2>A City That Removed Its Own Shock Absorbers</h2>
+      <p>Bengaluru doesn't flood because it rains more than it used to; it floods because it has dismantled the infrastructure that once absorbed that rain. Between 2000 and 2020, its combined blue (water body) and green (vegetation) cover fell from 56% to 14%, and the blue-green infrastructure ratio collapsed from about 1.26 to 0.15. Bellandur's open water alone shrank from roughly 205 hectares in 1990 to about 28 hectares today — an 86% loss. Groundwater that once sat 28 m down now sits closer to 300 m down, the city runs 2–2.5°C warmer than its surroundings, and there is about one tree per seven residents. With that storage gone, a cloudburst like the 250 mm that fell in 48 hours in September 2022 no longer drains away — it becomes the city's defining hazard.</p>
+
+      <img src="../assets/img/blog/bdt-01-study-area.jpg" alt="Map of the 265 km² Bengaluru study area covering Koramangala, HSR Layout, Marathahalli, HAL Airport and Whitefield"/>
+      <p class="blog-caption">The 265 km² study basin (dashed box), spanning Koramangala, HSR Layout, Marathahalli, the HAL Airport and parts of Whitefield.</p>
+
+      <h2>Modelling the 2022 Storm, Building by Building</h2>
+      <p>We rebuilt the basin's terrain on a 15 m grid and burned all 166,534 building footprints into it as walls, so water routes around structures, alongside roughly 5,200 km of OpenStreetMap roads. Seven land-cover classes each carry their own Manning roughness and infiltration rate, with about 54.8% of cells classed as nearly impervious and mean infiltration of just 8.6 mm/h. Into this terrain we fed the September 2022 event — 1,085 mm over 8 hours, roughly 136 mm/h — through WarpFlow, a 2D physics-based flood solver, with a depth map taken at the 9-hour mark.</p>
+
+      <h2>What the Base Run Shows</h2>
+      <p>At 9 hours, 104 km² of the basin is wet beyond 1 cm, 59 km² carries more than 30 cm, and 22 km² is deeper than 3 m, with a maximum depth of around 15 m in lakes and depressions. Of roughly 288 million m³ of rain, about 170.6 million m³ remained standing. Translated to buildings: 69.1% of 166,534 — 115,020 — are flooded. Most, 63.6%, is shallow, but 2.1% (3,464 buildings) are fully submerged and 6.1% (10,224) are at least half under water. On the roads, 1,147 of 5,200 km carry more than 30 cm — our threshold for where a car stalls.</p>
+
+      <table>
+        <tr><th>Road</th><th>Flooded length</th><th>Share of road</th><th>Max depth</th></tr>
+        <tr><td>Outer Ring Road</td><td>12.6 km</td><td>49%</td><td>7.8 m</td></tr>
+        <tr><td>80 Feet Road</td><td>5.2 km</td><td>56%</td><td>8.2 m</td></tr>
+        <tr><td>Bannerghatta Road</td><td>5.0 km</td><td>44%</td><td>8.4 m</td></tr>
+        <tr><td>Sarjapur Road</td><td>5.7 km</td><td>25%</td><td>3.0 m</td></tr>
+      </table>
+
+      <p>From these results we flagged 39 candidate safe sites — 15 deep depressions, 14 badly flooded road sections and 10 dense clusters of high-flood buildings — and routed an 8.8 km evacuation path from the worst-hit cluster (285 buildings) to the nearest dry junction, mostly along Hosur Road, with flooded roads penalised tenfold in the route search. Even so, 685 m of that route (7.8%) still crosses more than 30 cm of water: at this storm intensity, dry evacuation corridors are scarce, not abundant.</p>
+
+      <h2>Why the Sponge-City Fix Barely Moved the Needle</h2>
+      <p>We tested a nature-based scenario: rain gardens, permeable paving and bioretention parks across 20.3% of the basin's cells. This raised mean infiltration from 8.6 to 10.2 mm/h and cut the nearly-impervious share from 54.8% to 36.7% — a real change in surface condition. The flood outcome barely moved. Standing water volume fell from 170.6 to 169.1 million m³, just 0.9%, and only 442 buildings improved by one flood class. Base infiltration absorbed only about 69 mm (6%) of the 1,085 mm event, and the sponge measures added roughly another 12.7 mm (1.2%); against rainfall arriving at 136 mm/h, an extra 4–10 mm/h of infiltration is a rounding error. Most standing water sits in deep lakes and depressions, where infiltration does nothing, and rougher permeable surfaces even left 1,850 buildings with slightly more water, not less. Distributed retrofits are necessary groundwork, but at this intensity they cannot substitute for restored storage.</p>
+
+      <h2>From Prototype to a Living Twin</h2>
+      <p>A static depth map like the one above is a single what-if. A digital twin is meant to stay live. Our proposed architecture runs on four synchronised layers:</p>
+
+      <img src="../assets/img/blog/bdt-02-twin-architecture.jpg" alt="Four-stage digital twin architecture: input datasets and AI/ML processing feeding WarpFlow and a surrogate model, corrected by data assimilation, delivered through a WebGIS decision tool"/>
+      <p class="blog-caption">Proposed digital-twin flow: ingestion and AI/ML processing feed both the physics-based solver and a fast surrogate; new observations correct the solver through data assimilation, which in turn updates the surrogate's weights.</p>
+
+      <p>Lake-level sensors, radar rainfall nowcasts and citizen reports would feed a data assimilation step — an Ensemble Kalman or particle filter — that corrects WarpFlow's depth and velocity fields against reality and recalibrates Manning's n and infiltration as conditions change. Because a full 2D solver is too slow to re-run every few minutes mid-storm, a surrogate model — a Vision Transformer, a U-Net or a neural operator, trained with a mass-conservation constraint — would emulate WarpFlow's behaviour in seconds, validated periodically against the physics-based run and retrained when it drifts. Everything streams into a browser-based WebGIS dashboard, no desktop GIS required.</p>
+
+      <p>A screening Monte Carlo analysis, perturbing the DEM by ±0.5 m and land-cover roughness/infiltration by ±30–50% across 200–300 runs, found the DEM alone explains about 58% of the variance in simulated depth (±0.53 m, 1 standard deviation), while land cover drives more of the total flooded area. With both errors combined, depth uncertainty widens to about ±1.22 m (29%), and the flooded area over 5 cm ranges from 117 to 125 km² — any single depth map, ours included, is one draw from a distribution, not a certainty.</p>
+
+      <h2>Where Policy Has to Follow the Model</h2>
+      <p>Most deep standing water in our base run sits in lakes, making their physical condition a flood-control asset, not just an ecological one. Bellandur's own storage has fallen from 18.67 million m³ in 1973 to about 5.5 million m³ today. The Jakkur Lake model — diverting raw sewage to treatment, polishing effluent through a constructed wetland, giving the lake several days' residence time, then protecting it with fencing and desilting — offers a template. We proposed three phases: immediate (0–1 year) permeable pavement and bioswales along Outer Ring Road and the worst-hit south-east wards; medium-term (1–3 years) green-roof and recharge-well codes for Whitefield, HSR Layout and Sarjapur; and a longer horizon (3–10 years) folding this into the City Master Plan under one integrated water authority, replacing the current split between BBMP, BWSSB and KSPCB.</p>
+
+      <p>These are hackathon-stage proposals, not official targets, and the model has real limits worth stating plainly: storm drains aren't yet represented, many building heights default to a flat 15 m, our severity thresholds are assumptions, and the pipeline hasn't been validated against real flood records. The 1,085 mm/8h figure itself is an extreme input whose unit convention is worth re-checking against the original event record. Next on our list: re-run at lower rainfall depths, separate infiltration from roughness effects, add explicit lake storage, and validate against real records before any of this informs a live dashboard.</p>
+
+      <p class="source-note">Based on "Digital Twin for Flood Risk Adaptation: Bengaluru," a Winter School Hackathon report by Team B (Senthil, Yatin, Anagha, Prakash, Madhav and Reedhi), using the WarpFlow 2D hydrodynamic solver. Figures and statistics are drawn directly from the team's report; readers using these numbers for planning or further research should treat the stated assumptions as exactly that — assumptions awaiting field validation — and verify against the original dataset and any peer-reviewed follow-up.</p>
+    </div>
+
+    <footer class="blog-footer">
+      <p class="blog-meta">A Winter School hackathon's digital-twin prototype for Bengaluru's urban floods: a 265 km² WarpFlow simulation of the September 2022 design storm, why distributed sponge-city retrofits barely dent the result, and the live sensing-plus-surrogate architecture proposed to turn a one-off model into an operational decision tool.</p>
+      <div class="blog-tags">
+        <span class="blog-tag">#DigitalTwin</span>
+        <span class="blog-tag">#UrbanFlooding</span>
+        <span class="blog-tag">#Bengaluru</span>
+        <span class="blog-tag">#Hydrodynamics</span>
+        <span class="blog-tag">#WebGIS</span>
+        <span class="blog-tag">#ClimateAdaptation</span>
+        <span class="blog-tag">#NatureBasedSolutions</span>
+        <span class="blog-tag">#GeospatialScience</span>
+        <span class="blog-tag">#UrbanPlanning</span>
+        <span class="blog-tag">#DisasterRiskReduction</span>
+      </div>
+    </footer>
+  </article>
+</main>
+
+<script>
+(function () {
+  // ─── Theme toggle ───
+  var root = document.documentElement;
+  function applyTheme(theme) {
+    if (theme === 'system') {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      root.setAttribute('data-theme', mq.matches ? 'night' : 'day');
+    } else {
+      root.setAttribute('data-theme', theme);
+    }
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('bs-theme'); } catch (e) {}
+  if (saved) {
+    applyTheme(saved);
+  } else {
+    applyTheme('system');
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    var onChange = function (e) { applyTheme(e.matches ? 'night' : 'day'); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  }
+  var toggler = document.getElementById('themeToggler');
+  if (toggler) {
+    toggler.addEventListener('click', function () {
+      var cur = root.getAttribute('data-theme') === 'day' ? 'night' : 'day';
+      root.setAttribute('data-theme', cur);
+      try { localStorage.setItem('bs-theme', cur); } catch (e) {}
+    });
+    toggler.addEventListener('dblclick', function () {
+      try { localStorage.removeItem('bs-theme'); } catch (e) {}
+      applyTheme('system');
+    });
+  }
+})();
+</script>
+</body>
+</html>

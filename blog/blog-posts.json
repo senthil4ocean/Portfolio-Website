@@ -2,6 +2,14 @@
   "_comment": "Newest first. To publish: add an object at the TOP of this array and drop the matching HTML file in /blog/.",
   "blogs": [
     {
+      "title": "Bengaluru Urban Flood <span class='laser'>Digital Twin</span>",
+      "date": "December 1, 2026",
+      "category": "Urban Flood Risk",
+      "read_time": "5 min read",
+      "excerpt": "A 265 km² WarpFlow simulation puts 69% of Bengaluru's buildings under water in a single design storm — and shows why sponge-city retrofits alone can't fix it. Inside a Winter School hackathon's digital-twin prototype.",
+      "html_file": "blog/15-bengaluru-flood-digital-twin.html"
+    },
+    {
       "title": "Three Minutes: How a <span class='laser'>Himalayan Peak</span> Became a Flood",
       "date": "August 30, 2026",
       "category": "Himalayan Hazards",
